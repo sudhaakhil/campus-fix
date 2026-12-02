@@ -1,0 +1,13 @@
+# Versions installed and tested together on Windows 11, Python 3.12.10 (Nov 2026).
+# For a smaller CPU-only install on Windows, first run:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+streamlit==1.67.0
+sentence-transformers==6.3.0
+transformers==5.23.0
+huggingface_hub==2.4.0
+torch==2.15.0
+pandas==3.1.1
+numpy==2.5.5
+plotly==7.1.0
+python-dotenv==1.2.4
+pytest==9.2.0

@@ -1,0 +1,15 @@
+{
+  "measured_at": "2026-11-17T11:46:11",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "python": "3.12.10"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_load_seconds": 14.4,
+  "encode_single_ms_median": 10.2,
+  "encode_single_ms_p95": 16.2,
+  "encode_batch_80_ms_median": 272.6,
+  "throughput_texts_per_s": 293.5,
+  "rank_2000_candidates_ms_median": 4.87
+}

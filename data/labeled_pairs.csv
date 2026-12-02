@@ -1,0 +1,67 @@
+pair_id,split,label,kind,text_a,text_b
+P001,dev,1,paraphrase,The tap in the washroom will not stop running.,Water keeps flowing from the faucet even when it is fully closed.
+P002,dev,1,paraphrase,My room has no electricity since morning.,"There is a power cut only in my room, all sockets and lights are dead since 8 am."
+P003,dev,1,paraphrase,The classroom projector is not displaying anything.,Projector screen stays blank even though the projector is switched on.
+P004,dev,1,paraphrase,Wi-Fi is extremely slow on this floor.,"Internet speed on our floor is terrible, pages take minutes to load."
+P005,dev,1,paraphrase,The toilet flush is broken.,"Flushing does not work in the toilet, the lever just moves loosely."
+P006,dev,1,low_overlap,AC is not cooling the room.,It is very hot inside even with the air conditioner on full.
+P007,dev,1,low_overlap,Dustbins have not been emptied for days.,"Rubbish is piling up and smells, nobody has cleared the bins."
+P008,dev,1,low_overlap,The corridor is completely dark at night.,None of the tube lights in the passage work after sunset.
+P009,dev,1,paraphrase,Ceiling is leaking water into the room.,Water drips from the roof onto my bed when it rains.
+P010,dev,1,paraphrase,The lift is stuck and not moving.,Elevator stopped working and stays on one floor.
+P011,dev,1,low_overlap,No hot water in the showers.,"The geyser is not heating, only cold water comes out."
+P012,dev,1,paraphrase,The door lock of my room is broken.,I cannot lock my room door because the latch is damaged.
+P013,dev,1,low_overlap,Mosquitoes are entering through the window.,The window mesh is torn so insects get into the room.
+P014,dev,1,paraphrase,Drain is blocked in the bathroom.,Water is not going down the bathroom drain and floods the floor.
+P015,dev,1,paraphrase,The ceiling fan does not rotate.,Fan in the room is not spinning at any speed.
+P016,dev,1,low_overlap,Smoke fills the dining hall when they cook.,Kitchen exhaust is dead so the canteen gets smoky.
+P017,dev,1,paraphrase,LAN cable ports are not working in the lab.,Ethernet sockets in the computer lab give no connection.
+P018,dev,0,same_location,The tap in the washroom will not stop running.,The washroom mirror is cracked.
+P019,dev,0,same_object,The ceiling fan does not rotate.,The ceiling fan makes a loud rattling noise while spinning.
+P020,dev,0,same_category,Wi-Fi is extremely slow on this floor.,The printer in the library is jammed.
+P021,dev,0,unrelated,My room has no electricity since morning.,The basketball net is torn.
+P022,dev,0,same_location,The projector in room 204 is not working.,The chairs in room 204 are broken.
+P023,dev,0,same_category,Water is leaking from the ceiling.,The water purifier filter needs replacement.
+P024,dev,0,unrelated,Cockroaches seen in the kitchen.,The smart board does not respond to touch.
+P025,dev,0,same_object,The lift is stuck and not moving.,The lift's display panel shows the wrong floor number.
+P026,dev,0,same_category,AC is not cooling the room.,The exhaust fan in the bathroom is broken.
+P027,dev,0,unrelated,Stray dogs near the hostel gate.,The library chairs are missing.
+P028,dev,0,same_location,The corridor lights are fused.,The corridor floor tiles are broken.
+P029,dev,0,same_category,The door lock of my room is broken.,My study table drawer is jammed.
+P030,dev,0,same_object,No hot water in the showers.,The shower head is broken and sprays sideways.
+P031,dev,0,unrelated,Pothole in the parking area.,The microphone in the seminar hall cuts out.
+P032,dev,0,same_category,Drain is blocked in the bathroom.,The overhead water tank overflows every morning.
+P033,dev,0,same_location,Dustbins in the cafeteria are overflowing.,The cafeteria exhaust fan is not working.
+P034,dev,0,same_category,The ceiling fan does not rotate.,The tube light in my room flickers.
+P035,test,1,paraphrase,Sockets near my bed are sparking.,The power outlet next to my bed gives sparks when I plug something in.
+P036,test,1,low_overlap,The washroom is filthy and has no soap.,Toilets have not been cleaned and the soap dispenser is empty.
+P037,test,1,paraphrase,Internet is not working in the hostel.,We cannot connect to the hostel wireless network at all.
+P038,test,1,paraphrase,The window glass is shattered.,One of the window panes is broken and glass pieces are lying around.
+P039,test,1,low_overlap,The staircase handrail wobbles.,The railing on the stairs is loose and shakes when you hold it.
+P040,test,1,paraphrase,The water cooler is leaking.,Drinking water dispenser drips and leaves a puddle on the floor.
+P041,test,1,low_overlap,Rainwater collects at the entrance.,After it rains the entry path is flooded for hours.
+P042,test,1,paraphrase,The smart board does not respond to touch.,"Interactive board is unresponsive, the pen and touch both fail."
+P043,test,1,low_overlap,The generator is too loud during lectures.,Backup power unit noise is disturbing classes.
+P044,test,1,paraphrase,The washing machine does not drain.,Laundry machine stops with water still inside the drum.
+P045,test,1,low_overlap,The room is too hot because the AC barely works.,"Weak cooling, temperature stays above thirty degrees with the air conditioner running."
+P046,test,1,paraphrase,Fire extinguisher has expired.,The extinguisher's expiry date has already passed.
+P047,test,1,low_overlap,Plaster is falling and there is a crack in the wall.,A big crack runs along the wall and bits of cement drop near the window.
+P048,test,1,paraphrase,The CCTV camera at the gate is off.,Security camera at the main entrance is not recording.
+P049,test,1,low_overlap,Termites are eating the wooden shelves.,Bookshelves have termite damage with wood powder on the books.
+P050,test,1,paraphrase,The hand dryer does not switch on.,Washroom hand dryer is dead and does nothing.
+P051,test,0,same_location,Sockets near my bed are sparking.,The bed frame in my room is cracked.
+P052,test,0,same_object,The water cooler is leaking.,The water cooler water is not cold.
+P053,test,0,same_category,Internet is not working in the hostel.,The Wi-Fi password is rejected for new students.
+P054,test,0,unrelated,The window glass is shattered.,The treadmill shows an error code.
+P055,test,0,same_location,The seminar hall microphone cuts out.,The seminar hall AC drips water on the chairs.
+P056,test,0,same_category,Fire extinguisher has expired.,The emergency exit light is not working.
+P057,test,0,unrelated,The washing machine does not drain.,There is a pothole near the parking.
+P058,test,0,same_object,The smart board does not respond to touch.,The smart board power cable is missing.
+P059,test,0,same_category,The washroom is filthy and has no soap.,Cafeteria tables are sticky after lunch.
+P060,test,0,same_location,The staircase handrail wobbles.,The staircase light is fused.
+P061,test,0,unrelated,The CCTV camera at the gate is off.,The library printer jams on every page.
+P062,test,0,same_category,The generator is too loud during lectures.,Speakers in the seminar hall hum loudly.
+P063,test,0,same_object,The hand dryer does not switch on.,The hand dryer blows cold air only.
+P064,test,0,same_category,Termites are eating the wooden shelves.,Ten chairs are missing from the reading hall.
+P065,test,0,same_location,Rainwater collects at the entrance.,Stray dogs gather at the entrance at night.
+P066,test,0,same_category,Plaster is falling and there is a crack in the wall.,Floor tiles in the corridor are broken.

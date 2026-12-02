@@ -2,13 +2,21 @@
 
 **An Intelligent Campus Maintenance Complaint Detection and Resolution System**
 
-A Streamlit app that collects campus maintenance complaints and uses the pretrained Hugging Face
-model [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
-to find complaints that describe the same problem. A person always makes the final call.
+CampusFix ML is a Streamlit-based maintenance complaint management system that uses semantic similarity to identify potentially duplicate reports. It integrates a pretrained [Sentence-Transformer model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) with a human-reviewed resolution workflow.
+
+`Python 3.12` · `Streamlit` · `Sentence-Transformers` · `SQLite` · `Plotly`
+
+## Key features
+
+- Semantic duplicate detection before complaint submission.
+- Student complaint tracking and participation in existing reports.
+- Administrative review, staff assignment and status management.
+- Interactive analytics and model evaluation tools.
+- Cached embeddings and reproducible benchmark scripts.
 
 ---
 
-## Abstract
+## Project overview
 
 Campus maintenance offices get the same problem reported many times: one leaking bathroom ceiling turns into
 a dozen tickets written in a dozen different ways. Keyword search misses paraphrases ("ceiling dripping" vs
@@ -20,7 +28,7 @@ potential duplicate groups and approve or reject each suggestion. Nothing is mer
 similarity threshold is chosen on a hand-labelled dev split and evaluated on a separate test split with
 precision, recall and F1.
 
-## What the ML does, and what it does not do
+## Machine learning scope
 
 | Does | Does not |
 |---|---|
@@ -112,7 +120,8 @@ Assigned and In Progress need a staff member. Resolved needs a resolution note. 
 Needs Python 3.12 (3.13 should work too but this was built and tested on 3.12.10).
 
 ```powershell
-cd C:\Users\<you>\OneDrive\Desktop\campusfix-ml
+git clone https://github.com/sudhaakhil/campus-fix.git
+cd campus-fix
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -129,7 +138,7 @@ On the first run the model (~90 MB) downloads from Hugging Face into `%USERPROFI
 API key is needed. The database `data/campusfix.db` is created and filled with DEMO DATA automatically when
 empty.
 
-> **OneDrive note.** This folder is inside OneDrive. Sync can briefly lock `data/campusfix.db` and slows down
+> **OneDrive note.** If the project is stored inside OneDrive, Sync can briefly lock `data/campusfix.db` and slows down
 > the large `.venv`. If you see `database is locked`, pause OneDrive sync or set
 > `CAMPUSFIX_SQLITE_PATH=C:\Projects\campusfix-data\campusfix.db` in `.env`.
 
@@ -218,94 +227,12 @@ This project has **not** been deployed as part of the build.
   of rows; a vector index (FAISS, pgvector) would be needed for hundreds of thousands.
 - **No Postgres backend yet**, only the interface for one.
 
-## Viva questions and answers
+## Future improvements
 
-**1. What is a sentence embedding?**
-A fixed-length vector (here 384 numbers) produced by a neural network so that sentences with similar meaning
-end up pointing in similar directions in vector space.
-
-**2. Why all-MiniLM-L6-v2?**
-It is small (6 transformer layers, ~22M parameters, ~90 MB), fast on a laptop CPU, free on Hugging Face, and
-trained with a contrastive objective on over a billion sentence pairs, which is exactly the "are these two
-sentences about the same thing" task.
-
-**3. How does the model produce one vector for a whole sentence?**
-The transformer outputs one vector per token; the Sentence-Transformers pipeline mean-pools them (average over
-tokens, ignoring padding) and then L2-normalises the result.
-
-**4. What is cosine similarity and why use it?**
-cos(A, B) = A·B / (‖A‖‖B‖), the cosine of the angle between two vectors. It ignores length and compares only
-direction, which is what carries meaning in these embeddings. Range −1 to 1; for this model unrelated
-sentences usually land around 0–0.3.
-
-**5. Why normalise the vectors?**
-After L2 normalisation ‖A‖ = ‖B‖ = 1, so cosine similarity is just the dot product, and similarity against all
-stored complaints is one matrix multiplication. The ML Lab shows the norms (1.0000) and that the sum of the
-384 element-wise products equals the score.
-
-**6. Is this supervised learning?**
-No training happens in this project. The model was pretrained by its authors; we use it for inference only.
-The labelled pairs are used only to choose and evaluate the threshold.
-
-**7. How did you choose the threshold?**
-Swept thresholds from 0.20 to 0.95 on the dev split, picked the one with the highest F1 (ties go to the higher
-threshold to reduce false alarms), then measured once on the test split.
-
-**8. Why not tune on all the data?**
-The reported numbers would be optimistically biased: the threshold would be fitted to the same examples it is
-scored on. Keeping a separate test split gives an honest estimate, though a noisy one with this little data.
-
-**9. Precision vs recall here?**
-Precision: of the pairs we flag, how many are really the same issue. Recall: of the real duplicates, how many we
-flag. A false positive costs an admin one click to reject; a false negative leaves a duplicate ticket. Because
-a human confirms every suggestion, slightly favouring recall is acceptable.
-
-**10. Why not just use keywords or TF-IDF?**
-Keyword overlap misses paraphrases ("geyser not working" vs "no hot water") and over-matches texts that share
-words but not meaning. The labelled pairs include `low_overlap` positives specifically to test this.
-
-**11. Why filter by building instead of adding location to the text?**
-Two identical texts in different buildings are different problems. Putting the location in the text would let
-the model blend place and problem into one fuzzy score. Keeping location as a hard rule makes the score
-explainable and the filter predictable.
-
-**12. How do you make sure a complaint is never matched to itself?**
-At submission time the draft is not stored yet, so it cannot be a candidate. In admin pairwise matching we use
-only the upper triangle of the similarity matrix (`np.triu_indices(n, k=1)`), which excludes the diagonal. The
-database also has `CHECK (complaint_id <> candidate_id)` on reviews. Unit tests cover all three.
-
-**13. Why not auto-merge high-confidence duplicates?**
-Errors are cheap to catch but expensive to undo. A wrongly merged complaint hides a real problem from the
-office. The model suggests; a person decides.
-
-**14. How is the model loaded efficiently in Streamlit?**
-`@st.cache_resource` loads it once per server process and shares it across users and reruns. Complaint
-vectors are cached in SQLite keyed by a hash of the text, so only new or edited complaints get encoded.
-
-**15. What happens if the model fails to load?**
-`try_load_embedding_service` catches the error. The app shows the reason and a fix, disables matching, and
-still lets students submit and admins manage complaints.
-
-**16. How do you prevent duplicate inserts when Streamlit reruns?**
-Each draft gets a UUID `submission_token` stored in a UNIQUE column; demo rows have a UNIQUE `seed_key`. A
-second insert with the same token returns the existing row instead of creating another.
-
-**17. How are tracking codes protected?**
-A 6-hex-character random code from `secrets.token_hex`, stored only as a SHA-256 hash and compared with
-`hmac.compare_digest`. It is a convenience code, not a password; real deployments would add rate limiting.
-
-**18. How would you scale this?**
-Move storage to Postgres with the `pgvector` extension, store vectors there, and use an approximate
-nearest-neighbour index. Batch-encode new complaints in a background job.
-
-**19. How would you improve accuracy?**
-Collect real complaints and admin decisions, then fine-tune the model with a contrastive loss on confirmed
-duplicate / non-duplicate pairs; or try a larger model such as `all-mpnet-base-v2` and compare on the same
-test split.
-
-**20. What are the main sources of error you observed?**
-See the ML Lab error tables. False positives are mostly pairs that share an object or place but differ in the
-fault; false negatives are paraphrases with little shared vocabulary.
+- Introduce authenticated, role-based access for students and maintenance administrators.
+- Implement persistent PostgreSQL storage and vector indexing for larger deployments.
+- Expand the labelled dataset with verified maintenance reports and evaluate domain-specific models.
+- Improve multilingual support and location normalization.
 
 ## Demo data notice
 

@@ -6,6 +6,16 @@ CampusFix ML is a Streamlit-based maintenance complaint management system that u
 
 `Python 3.12` · `Streamlit` · `Sentence-Transformers` · `SQLite` · `Plotly`
 
+## Project author
+
+| Field | Details |
+|---|---|
+| Student name | Sudha Akhil Eswar Reddy |
+| PRN | 250200369 |
+| University | Sai University |
+| School | School of Computing and Data Science |
+| Programme | B.Tech, Second Year |
+
 ## Key features
 
 - Semantic duplicate detection before complaint submission.
